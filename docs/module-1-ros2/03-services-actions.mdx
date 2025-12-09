@@ -1,0 +1,184 @@
+---
+title: "Services and Actions"
+id: "services-actions"
+order: 3
+sidebar_position: 3
+author: "Robotics Textbook Team"
+created_by_agent: true
+src_prompt_id: "005-implementation"
+date: "2025-12-09"
+---
+
+# Services and Actions
+
+This chapter covers advanced communication patterns: services for synchronous calls and actions for long-running tasks.
+
+## Services
+
+Services provide a **request-response** pattern, unlike the publish-subscribe pattern of topics.
+
+### When to Use Services
+
+- One-time computations (e.g., path planning)
+- Configuration changes
+- State queries
+- Synchronous operations
+
+### Service Definition
+
+```python
+# Example service interface
+# AddTwoInts.srv
+int64 a
+int64 b
+---
+int64 sum
+```
+
+### Service Server
+
+```python
+from example_interfaces.srv import AddTwoInts
+
+class MinimalService(Node):
+    def __init__(self):
+        super().__init__('minimal_service')
+        self.srv = self.create_service(
+            AddTwoInts,
+            'add_two_ints',
+            self.add_two_ints_callback
+        )
+
+    def add_two_ints_callback(self, request, response):
+        response.sum = request.a + request.b
+        self.get_logger().info(f'{request.a} + {request.b} = {response.sum}')
+        return response
+```
+
+### Service Client
+
+```python
+class MinimalClient(Node):
+    def __init__(self):
+        super().__init__('minimal_client')
+        self.cli = self.create_client(AddTwoInts, 'add_two_ints')
+        while not self.cli.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('Waiting for service...')
+        self.req = AddTwoInts.Request()
+
+    def send_request(self, a, b):
+        self.req.a = a
+        self.req.b = b
+        future = self.cli.call_async(self.req)
+        return future
+```
+
+## Actions
+
+Actions are for **long-running tasks** that need feedback and can be canceled.
+
+### When to Use Actions
+
+- Navigation to a goal
+- Robot arm movements
+- Any task that takes significant time
+- Tasks that need progress feedback
+
+### Action Components
+
+```
+┌─────────────┐     Goal      ┌─────────────┐
+│   Client    │ ────────────► │   Server    │
+│             │ ◄──────────── │             │
+│             │    Result     │             │
+│             │ ◄──────────── │             │
+│             │   Feedback    │             │
+└─────────────┘               └─────────────┘
+```
+
+### Action Server Example
+
+```python
+from rclpy.action import ActionServer
+from example_interfaces.action import Fibonacci
+
+class FibonacciActionServer(Node):
+    def __init__(self):
+        super().__init__('fibonacci_action_server')
+        self._action_server = ActionServer(
+            self,
+            Fibonacci,
+            'fibonacci',
+            self.execute_callback
+        )
+
+    def execute_callback(self, goal_handle):
+        self.get_logger().info('Executing goal...')
+
+        feedback_msg = Fibonacci.Feedback()
+        feedback_msg.partial_sequence = [0, 1]
+
+        for i in range(1, goal_handle.request.order):
+            feedback_msg.partial_sequence.append(
+                feedback_msg.partial_sequence[i] +
+                feedback_msg.partial_sequence[i-1]
+            )
+            goal_handle.publish_feedback(feedback_msg)
+            time.sleep(1)
+
+        goal_handle.succeed()
+        result = Fibonacci.Result()
+        result.sequence = feedback_msg.partial_sequence
+        return result
+```
+
+## Service Commands
+
+```bash
+# List services
+ros2 service list
+
+# Call a service
+ros2 service call /add_two_ints example_interfaces/srv/AddTwoInts "{a: 2, b: 3}"
+
+# Get service type
+ros2 service type /add_two_ints
+```
+
+## Action Commands
+
+```bash
+# List actions
+ros2 action list
+
+# Send action goal
+ros2 action send_goal /fibonacci example_interfaces/action/Fibonacci "{order: 5}"
+
+# Send goal with feedback
+ros2 action send_goal /fibonacci example_interfaces/action/Fibonacci "{order: 5}" --feedback
+```
+
+## Comparison
+
+| Feature | Topics | Services | Actions |
+|---------|--------|----------|---------|
+| Pattern | Pub/Sub | Request/Response | Goal/Feedback/Result |
+| Timing | Continuous | Synchronous | Asynchronous |
+| Cancellation | No | No | Yes |
+| Feedback | No | No | Yes |
+
+## Exercises
+
+1. Create a service that multiplies two numbers
+2. Create an action that counts to a given number with feedback
+3. Handle action cancellation
+
+## Summary
+
+- Services: request-response pattern for quick operations
+- Actions: long-running tasks with feedback and cancellation
+- Choose the right pattern for your use case
+
+## Next Steps
+
+You've completed Module 1! Continue to [Module 2: Simulation](/module-2-simulation) to learn about robot simulation.

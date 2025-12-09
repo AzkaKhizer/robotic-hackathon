@@ -1,0 +1,113 @@
+---
+title: "Environment Setup"
+id: "environment-setup"
+order: 3
+sidebar_position: 3
+author: "Robotics Textbook Team"
+created_by_agent: true
+src_prompt_id: "005-implementation"
+date: "2025-12-09"
+---
+
+# Environment Setup
+
+This guide walks you through setting up your development environment for robotics programming.
+
+## Step 1: Install Ubuntu (if needed)
+
+### Option A: Native Ubuntu Installation
+Download and install Ubuntu 22.04 LTS from [ubuntu.com](https://ubuntu.com/download/desktop).
+
+### Option B: Windows WSL2
+```powershell
+# In PowerShell (Admin)
+wsl --install -d Ubuntu-22.04
+```
+
+## Step 2: Update System
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+## Step 3: Install ROS2 Humble
+
+```bash
+# Set locale
+sudo apt install locales
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+
+# Add ROS2 repository
+sudo apt install software-properties-common
+sudo add-apt-repository universe
+sudo apt update && sudo apt install curl -y
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+
+# Install ROS2
+sudo apt update
+sudo apt install ros-humble-desktop -y
+```
+
+## Step 4: Configure Shell
+
+Add to your `~/.bashrc`:
+
+```bash
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## Step 5: Verify Installation
+
+```bash
+# Check ROS2 installation
+ros2 --version
+
+# Run demo
+ros2 run demo_nodes_cpp talker
+```
+
+In another terminal:
+```bash
+ros2 run demo_nodes_cpp listener
+```
+
+## Step 6: Install Development Tools
+
+```bash
+# Install colcon build tool
+sudo apt install python3-colcon-common-extensions -y
+
+# Install additional ROS2 tools
+sudo apt install ros-humble-rviz2 ros-humble-rqt* -y
+```
+
+## Step 7: Create Workspace
+
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
+colcon build
+echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## Verification Checklist
+
+- [ ] `ros2 --version` shows version number
+- [ ] Talker/Listener demo works
+- [ ] `rviz2` launches without errors
+- [ ] Workspace builds successfully
+
+:::warning Common Issues
+If you encounter "command not found" errors, ensure you've sourced the ROS2 setup file:
+```bash
+source /opt/ros/humble/setup.bash
+```
+:::
+
+## Next Steps
+
+Your environment is ready! Continue to [Module 1: ROS2 Fundamentals](/module-1-ros2) to start learning.

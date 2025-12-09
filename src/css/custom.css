@@ -1,0 +1,113 @@
+/**
+ * Physical AI & Humanoid Robotics Textbook
+ * Custom CSS Styles
+ *
+ * Built on Infima CSS framework (default Docusaurus theme)
+ */
+
+/* Primary color palette - Robotics Blue */
+:root {
+  --ifm-color-primary: #1a73e8;
+  --ifm-color-primary-dark: #1765d0;
+  --ifm-color-primary-darker: #165fc4;
+  --ifm-color-primary-darkest: #124fa1;
+  --ifm-color-primary-light: #3284eb;
+  --ifm-color-primary-lighter: #3e8bec;
+  --ifm-color-primary-lightest: #66a3f0;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(26, 115, 232, 0.1);
+
+  /* Custom properties for textbook */
+  --ifm-font-family-base: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-line-height-base: 1.7;
+  --ifm-leading: 1.5rem;
+}
+
+/* Dark mode palette */
+[data-theme='dark'] {
+  --ifm-color-primary: #4da3ff;
+  --ifm-color-primary-dark: #2d92ff;
+  --ifm-color-primary-darker: #1d89ff;
+  --ifm-color-primary-darkest: #006de0;
+  --ifm-color-primary-light: #6db4ff;
+  --ifm-color-primary-lighter: #7dbcff;
+  --ifm-color-primary-lightest: #add5ff;
+  --docusaurus-highlighted-code-line-bg: rgba(77, 163, 255, 0.2);
+}
+
+/* Code block styling */
+.prism-code {
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* Chapter content styling */
+article {
+  max-width: 800px;
+}
+
+/* Info/Warning admonition styling */
+.admonition {
+  border-radius: 8px;
+}
+
+/* Table styling for better readability */
+table {
+  display: table;
+  width: 100%;
+}
+
+table th {
+  background-color: var(--ifm-color-primary-lightest);
+}
+
+[data-theme='dark'] table th {
+  background-color: var(--ifm-color-primary-darkest);
+}
+
+/* Sidebar category styling */
+.menu__link {
+  font-weight: 500;
+}
+
+.menu__link--sublist-caret {
+  font-weight: 600;
+}
+
+/* RTL support for Urdu */
+[dir='rtl'] {
+  text-align: right;
+}
+
+[dir='rtl'] .menu__link {
+  text-align: right;
+}
+
+/* Image captions */
+figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--ifm-color-secondary-darker);
+  margin-top: 0.5rem;
+}
+
+/* Footer styling */
+.footer--dark {
+  background-color: #1a1a2e;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  article {
+    padding: 0 1rem;
+  }
+
+  .prism-code {
+    font-size: 12px;
+  }
+}

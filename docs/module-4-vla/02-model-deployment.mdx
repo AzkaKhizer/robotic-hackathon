@@ -1,0 +1,35 @@
+---
+title: "Model Deployment"
+id: "model-deployment"
+order: 2
+sidebar_position: 2
+author: "Robotics Textbook Team"
+created_by_agent: true
+src_prompt_id: "005-implementation"
+date: "2025-12-09"
+---
+
+# Model Deployment
+
+Deploy VLA models for real-world robotics applications.
+
+## Deployment Options
+
+- **Edge**: NVIDIA Jetson
+- **Cloud**: API endpoints
+- **Hybrid**: Combined approach
+
+## Example ROS2 Node
+
+```python
+class VLANode(Node):
+    def __init__(self):
+        super().__init__('vla_node')
+        self.image_sub = self.create_subscription(
+            Image, '/camera/image', self.image_callback, 10)
+        self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
+```
+
+## Congratulations!
+
+You've completed the textbook! Continue exploring robotics.

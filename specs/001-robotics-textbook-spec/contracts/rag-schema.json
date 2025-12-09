@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RAG Document Schema",
+  "description": "Schema for indexed textbook content chunks for RAG chatbot integration",
+  "type": "object",
+  "required": ["id", "chapter", "section", "text", "metadata", "timestamp"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique document ID (frontmatter.id + chunk index)",
+      "pattern": "^[a-z0-9-]+-\\d+$"
+    },
+    "chapter": {
+      "type": "string",
+      "description": "Module/chapter identifier",
+      "examples": ["module-1-ros2", "getting-started"]
+    },
+    "section": {
+      "type": "string",
+      "description": "Section heading within the chapter"
+    },
+    "text": {
+      "type": "string",
+      "description": "Plain text content (max 2000 tokens per chunk)",
+      "maxLength": 10000
+    },
+    "code_snippet": {
+      "type": ["object", "null"],
+      "description": "Code block extracted from content",
+      "properties": {
+        "language": {
+          "type": "string",
+          "description": "Programming language identifier",
+          "examples": ["python", "bash", "yaml", "cpp"]
+        },
+        "code": {
+          "type": "string",
+          "description": "Raw code content"
+        },
+        "description": {
+          "type": "string",
+          "description": "Preceding paragraph context"
+        }
+      },
+      "required": ["language", "code"]
+    },
+    "images": {
+      "type": "array",
+      "description": "Image references in this chunk",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path to image"
+          },
+          "alt": {
+            "type": "string",
+            "description": "Alt text for context"
+          }
+        },
+        "required": ["path", "alt"]
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Content provenance metadata",
+      "properties": {
+        "author": {
+          "type": "string",
+          "description": "Content author name or handle"
+        },
+        "created_by_agent": {
+          "type": "boolean",
+          "description": "Whether content was AI-generated"
+        },
+        "src_prompt_id": {
+          "type": ["string", "null"],
+          "description": "PHR ID if AI-generated"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Creation date in ISO 8601 format"
+        }
+      },
+      "required": ["author", "created_by_agent", "date"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 indexing timestamp"
+    }
+  }
+}

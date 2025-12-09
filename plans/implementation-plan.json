@@ -1,0 +1,346 @@
+{
+  "name": "physical-ai-humanoid-robotics-textbook",
+  "version": "1.0.0",
+  "phase": 1,
+  "description": "Phase 1 implementation plan: scaffold, CI/CD, and seed content for first 3 chapters",
+  "branch": "001-robotics-textbook-spec",
+  "created": "2025-12-09",
+  "total_estimate_hours": 8,
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Repository Scaffold & Tooling",
+      "description": "Initialize Docusaurus project with TypeScript, configure pnpm, set up project structure per spec",
+      "estimate_hours": 2,
+      "responsible": "Claude Code",
+      "dependencies": [],
+      "tasks": [
+        {
+          "id": "M1-T1",
+          "title": "Initialize Docusaurus project",
+          "command": "npx create-docusaurus@latest robotics-textbook classic --typescript",
+          "deliverables": ["robotics-textbook/"]
+        },
+        {
+          "id": "M1-T2",
+          "title": "Configure pnpm and install dependencies",
+          "command": "cd robotics-textbook && pnpm install",
+          "deliverables": ["package.json", "pnpm-lock.yaml"]
+        },
+        {
+          "id": "M1-T3",
+          "title": "Set up project structure per spec",
+          "command": "mkdir -p docs/getting-started docs/module-1-ros2 docs/module-2-simulation static/images/module-1 static/images/module-2 static/usd-assets/robots static/usd-assets/environments notebooks/module-1 notebooks/module-2 code/module-1 code/module-2 i18n/ur scripts",
+          "deliverables": ["Directory structure"]
+        },
+        {
+          "id": "M1-T4",
+          "title": "Add LICENSE, CONTRIBUTING.md, CODE_OF_CONDUCT.md",
+          "command": "touch LICENSE CONTRIBUTING.md CODE_OF_CONDUCT.md",
+          "deliverables": ["LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md"]
+        },
+        {
+          "id": "M1-T5",
+          "title": "Configure i18n with Urdu placeholder",
+          "command": "# Update docusaurus.config.ts with i18n configuration",
+          "deliverables": ["docusaurus.config.ts"]
+        },
+        {
+          "id": "M1-T6",
+          "title": "Configure sidebars",
+          "command": "# Update sidebars.ts with module structure",
+          "deliverables": ["sidebars.ts"]
+        },
+        {
+          "id": "M1-T7",
+          "title": "Initial commit",
+          "command": "git add -A && git commit -m \"feat(scaffold): initialize Docusaurus project with TypeScript\"",
+          "deliverables": ["Git commit"]
+        }
+      ],
+      "acceptance_criteria": [
+        "pnpm install completes without errors",
+        "pnpm start serves site on localhost:3000",
+        "Directory structure matches specification",
+        "i18n configuration includes 'en' and 'ur' locales"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "CI, Build, and GitHub Pages Deployment",
+      "description": "Create GitHub Actions workflow, configure linting, build, and automated deployment",
+      "estimate_hours": 1.5,
+      "responsible": "Claude Code",
+      "dependencies": ["M1"],
+      "tasks": [
+        {
+          "id": "M2-T1",
+          "title": "Create GitHub Actions workflow",
+          "command": "mkdir -p .github/workflows && touch .github/workflows/deploy.yml",
+          "deliverables": [".github/workflows/deploy.yml"]
+        },
+        {
+          "id": "M2-T2",
+          "title": "Add ESLint and MDX linting",
+          "command": "pnpm add -D eslint eslint-plugin-mdx @typescript-eslint/parser @typescript-eslint/eslint-plugin",
+          "deliverables": [".eslintrc.js", "package.json"]
+        },
+        {
+          "id": "M2-T3",
+          "title": "Configure link checker",
+          "command": "pnpm add -D lychee",
+          "deliverables": ["package.json scripts"]
+        },
+        {
+          "id": "M2-T4",
+          "title": "Add npm scripts for CI",
+          "command": "# Update package.json with lint, link-check, build scripts",
+          "deliverables": ["package.json"]
+        },
+        {
+          "id": "M2-T5",
+          "title": "Test and commit CI configuration",
+          "command": "pnpm run lint && pnpm build && git add -A && git commit -m \"ci(deploy): add GitHub Actions workflow for Pages deployment\"",
+          "deliverables": ["Git commit"]
+        }
+      ],
+      "acceptance_criteria": [
+        "CI workflow triggers on push to main",
+        "CI workflow triggers on pull_request to main",
+        "Lint job passes",
+        "Build job passes",
+        "Site deploys to GitHub Pages on merge to main"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Seed Content - First 3 Chapters",
+      "description": "Create Getting Started, ROS2 Introduction, and Simulation Basics chapters with proper frontmatter",
+      "estimate_hours": 3,
+      "responsible": "Claude Code + Human Review",
+      "dependencies": ["M2"],
+      "tasks": [
+        {
+          "id": "M3-T1",
+          "title": "Create Getting Started content",
+          "command": "touch docs/getting-started/index.mdx",
+          "deliverables": ["docs/getting-started/index.mdx"]
+        },
+        {
+          "id": "M3-T2",
+          "title": "Create Module 1 index",
+          "command": "touch docs/module-1-ros2/index.mdx",
+          "deliverables": ["docs/module-1-ros2/index.mdx"]
+        },
+        {
+          "id": "M3-T3",
+          "title": "Create ROS2 Introduction chapter",
+          "command": "touch docs/module-1-ros2/01-introduction.mdx",
+          "deliverables": ["docs/module-1-ros2/01-introduction.mdx"]
+        },
+        {
+          "id": "M3-T4",
+          "title": "Create Module 2 index",
+          "command": "touch docs/module-2-simulation/index.mdx",
+          "deliverables": ["docs/module-2-simulation/index.mdx"]
+        },
+        {
+          "id": "M3-T5",
+          "title": "Create Gazebo Basics chapter",
+          "command": "touch docs/module-2-simulation/01-gazebo-basics.mdx",
+          "deliverables": ["docs/module-2-simulation/01-gazebo-basics.mdx"]
+        },
+        {
+          "id": "M3-T6",
+          "title": "Create AskChapterWidget placeholder",
+          "command": "mkdir -p src/components/AskChapterWidget && touch src/components/AskChapterWidget/index.tsx",
+          "deliverables": ["src/components/AskChapterWidget/index.tsx"]
+        },
+        {
+          "id": "M3-T7",
+          "title": "Add placeholder images",
+          "command": "touch static/images/module-1/ros2-architecture.svg static/images/module-2/gazebo-interface.svg",
+          "deliverables": ["Placeholder SVG images"]
+        },
+        {
+          "id": "M3-T8",
+          "title": "Verify build and commit content",
+          "command": "pnpm build && git add -A && git commit -m \"docs(content): add seed content for chapters 0-2 with provenance metadata\"",
+          "deliverables": ["Git commit"]
+        }
+      ],
+      "acceptance_criteria": [
+        "All 5 MDX files exist with valid frontmatter",
+        "All frontmatter includes: title, id, order, author, created_by_agent, src_prompt_id, date, sidebar_position",
+        "Build succeeds with no errors",
+        "Link check passes",
+        "AskChapterWidget renders on chapter pages"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Content Metadata and Indexer Prep",
+      "description": "Create RAG extraction script, validate frontmatter schema, prepare for future chatbot integration",
+      "estimate_hours": 1.5,
+      "responsible": "Claude Code",
+      "dependencies": ["M3"],
+      "tasks": [
+        {
+          "id": "M4-T1",
+          "title": "Create RAG extraction script",
+          "command": "touch scripts/extract-rag.js",
+          "deliverables": ["scripts/extract-rag.js"]
+        },
+        {
+          "id": "M4-T2",
+          "title": "Create RAG schema contract",
+          "command": "touch contracts/rag-schema.json",
+          "deliverables": ["contracts/rag-schema.json"]
+        },
+        {
+          "id": "M4-T3",
+          "title": "Generate sample RAG output",
+          "command": "node scripts/extract-rag.js docs/module-1-ros2/01-introduction.mdx > sample-rag-output.json",
+          "deliverables": ["sample-rag-output.json"]
+        },
+        {
+          "id": "M4-T4",
+          "title": "Update manifest.json",
+          "command": "# Update manifest.json with actual routes",
+          "deliverables": ["manifest.json"]
+        },
+        {
+          "id": "M4-T5",
+          "title": "Add RAG script to package.json",
+          "command": "# Add extract:rag script",
+          "deliverables": ["package.json"]
+        },
+        {
+          "id": "M4-T6",
+          "title": "Document RAG preparation in README",
+          "command": "# Add RAG section to README.md",
+          "deliverables": ["README.md"]
+        },
+        {
+          "id": "M4-T7",
+          "title": "Commit indexer prep",
+          "command": "git add -A && git commit -m \"feat(rag): add content extraction script and schema for future chatbot\"",
+          "deliverables": ["Git commit"]
+        }
+      ],
+      "acceptance_criteria": [
+        "Extraction script runs without errors",
+        "Output JSON matches RAG schema",
+        "All frontmatter fields extracted correctly",
+        "history/ folder structure exists",
+        "README documents RAG preparation steps"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "title": "Docusaurus v3 breaking changes",
+      "likelihood": "Low",
+      "impact": "Medium",
+      "mitigation": "Pin exact versions in package.json; test upgrades in separate branch before merging"
+    },
+    {
+      "id": "R2",
+      "title": "Large USD assets exceed GitHub limits",
+      "likelihood": "Medium",
+      "impact": "High",
+      "mitigation": "Use Git LFS for files >100MB; Phase 1 uses placeholder directories only; defer actual USD assets to Phase 2"
+    },
+    {
+      "id": "R3",
+      "title": "GitHub Pages deployment fails",
+      "likelihood": "Low",
+      "impact": "High",
+      "mitigation": "Test workflow locally with 'act'; have gh-pages npm package as fallback; verify repository settings enable Pages"
+    },
+    {
+      "id": "R4",
+      "title": "MDX syntax errors break build",
+      "likelihood": "Medium",
+      "impact": "Medium",
+      "mitigation": "Add pre-commit hooks for MDX validation; comprehensive ESLint rules for MDX; use IDE extensions for real-time linting"
+    },
+    {
+      "id": "R5",
+      "title": "i18n RTL (Urdu) rendering issues",
+      "likelihood": "Medium",
+      "impact": "Low",
+      "mitigation": "Test RTL layout in development early; follow Docusaurus RTL documentation; use CSS logical properties"
+    }
+  ],
+  "demo": {
+    "duration_seconds": 90,
+    "flow": [
+      {
+        "time": "0:00-0:15",
+        "action": "Show GitHub repository",
+        "show": "Clean structure, passing CI badge, conventional commits"
+      },
+      {
+        "time": "0:15-0:30",
+        "action": "Open live GitHub Pages URL",
+        "show": "Homepage loads with navigation in < 3 seconds"
+      },
+      {
+        "time": "0:30-0:50",
+        "action": "Navigate through chapters",
+        "show": "Getting Started → ROS2 Intro → Simulation Basics with smooth transitions"
+      },
+      {
+        "time": "0:50-1:10",
+        "action": "Show frontmatter metadata",
+        "show": "Content provenance: author, created_by_agent, src_prompt_id, date"
+      },
+      {
+        "time": "1:10-1:20",
+        "action": "Demonstrate AskChapterWidget",
+        "show": "Type question, see placeholder response 'RAG integration coming soon'"
+      },
+      {
+        "time": "1:20-1:30",
+        "action": "Show RAG extraction",
+        "show": "Terminal: node scripts/extract-rag.js → valid JSON output"
+      }
+    ],
+    "artifacts": {
+      "live_url": "https://<username>.github.io/robotics-textbook/",
+      "chapters": 3,
+      "features": [
+        "Syntax highlighting",
+        "Sidebar navigation",
+        "Content provenance metadata",
+        "AskChapterWidget placeholder",
+        "RAG-ready content extraction"
+      ]
+    }
+  },
+  "commands": {
+    "setup": [
+      "npx create-docusaurus@latest robotics-textbook classic --typescript",
+      "cd robotics-textbook",
+      "pnpm install"
+    ],
+    "development": [
+      "pnpm start",
+      "pnpm build",
+      "pnpm run lint"
+    ],
+    "testing": [
+      "pnpm run lint",
+      "pnpm run link-check",
+      "pnpm build"
+    ],
+    "deployment": [
+      "git push origin main"
+    ],
+    "rag": [
+      "node scripts/extract-rag.js docs/module-1-ros2/01-introduction.mdx"
+    ]
+  }
+}

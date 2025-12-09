@@ -1,0 +1,498 @@
+{
+  "version": "1.0.0",
+  "project": "physical-ai-humanoid-robotics-textbook",
+  "generated": "2025-12-09",
+  "total_tasks": 21,
+  "total_estimate_hours": 30,
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Initialize repository with Spec-Kit Plus template",
+      "description": "Set up the base repository structure using the Spec-Kit Plus template. This establishes the foundational directory layout and configuration files needed for the project.",
+      "acceptance_criteria": [
+        "Repository contains .specify/ directory with templates",
+        "package.json exists with project metadata",
+        "Git repository is initialized with main branch",
+        "Basic .gitignore is in place"
+      ],
+      "priority": "P0",
+      "dependencies": [],
+      "files": [
+        ".specify/",
+        "package.json",
+        ".gitignore"
+      ],
+      "labels": ["infra"],
+      "branch": "feat/repo-init",
+      "estimate_hours": 1,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-002",
+      "title": "Add specs/constitution.md to repository",
+      "description": "Copy the project constitution from .specify/memory/constitution.md to specs/constitution.md. This makes governance rules accessible within the main project structure.",
+      "acceptance_criteria": [
+        "specs/constitution.md exists",
+        "Content matches .specify/memory/constitution.md",
+        "File is committed to repository"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-001"],
+      "files": [
+        "specs/constitution.md"
+      ],
+      "labels": ["docs", "governance"],
+      "branch": "feat/repo-init",
+      "estimate_hours": 1,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-003",
+      "title": "Generate Docusaurus scaffolding with classic template",
+      "description": "Create the Docusaurus project using the classic template with TypeScript. This provides the base documentation framework for the textbook.",
+      "acceptance_criteria": [
+        "Docusaurus project created with TypeScript",
+        "pnpm install completes without errors",
+        "pnpm start serves site on localhost:3000",
+        "Default Docusaurus pages render correctly"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-001"],
+      "files": [
+        "docusaurus.config.ts",
+        "tsconfig.json",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "labels": ["infra"],
+      "branch": "feat/docusaurus-scaffold",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-004",
+      "title": "Setup base theme and layout overrides",
+      "description": "Configure the Docusaurus theme with custom colors, fonts, and layout overrides suitable for an educational textbook. Apply branding for Physical AI & Humanoid Robotics.",
+      "acceptance_criteria": [
+        "Custom color scheme applied",
+        "Logo and favicon configured",
+        "Footer with license information",
+        "Theme responds to light/dark mode toggle"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-003"],
+      "files": [
+        "src/css/custom.css",
+        "static/img/logo.svg",
+        "static/img/favicon.ico",
+        "docusaurus.config.ts"
+      ],
+      "labels": ["infra", "content"],
+      "branch": "feat/theme-setup",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-005",
+      "title": "Add starter sidebar and navigation model",
+      "description": "Create the initial sidebar configuration with module structure for Getting Started, ROS2, Simulation, Isaac, VLA, and Capstone sections.",
+      "acceptance_criteria": [
+        "sidebars.ts contains all module sections",
+        "Navigation reflects textbook structure",
+        "Sidebar collapses/expands correctly",
+        "Mobile navigation works"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-003"],
+      "files": [
+        "sidebars.ts"
+      ],
+      "labels": ["infra", "content"],
+      "branch": "feat/navigation",
+      "estimate_hours": 1,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-006",
+      "title": "Create project README.md and CONTRIBUTING.md",
+      "description": "Write comprehensive README with project overview, setup instructions, and structure. Create CONTRIBUTING guide with MDX format requirements and PR process.",
+      "acceptance_criteria": [
+        "README.md includes project description",
+        "README.md includes setup instructions",
+        "README.md includes project structure overview",
+        "CONTRIBUTING.md explains MDX frontmatter requirements",
+        "CONTRIBUTING.md includes PR guidelines"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-001"],
+      "files": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "labels": ["docs"],
+      "branch": "feat/documentation",
+      "estimate_hours": 1,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-007",
+      "title": "Create GitHub Actions workflow for build and lint",
+      "description": "Set up CI workflow that runs on push and pull requests. Include steps for dependency installation, linting, and production build verification.",
+      "acceptance_criteria": [
+        ".github/workflows/ci.yml exists",
+        "Workflow triggers on push to main",
+        "Workflow triggers on pull_request",
+        "Build job completes successfully",
+        "Lint job runs ESLint checks"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-003"],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "labels": ["ci", "infra"],
+      "branch": "feat/ci-build",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-008",
+      "title": "Create GitHub Actions workflow for MDX compile check",
+      "description": "Add a test job to the CI pipeline that validates all MDX files compile correctly. This catches syntax errors before merge.",
+      "acceptance_criteria": [
+        "Test job added to CI workflow",
+        "MDX files are validated during build",
+        "Invalid MDX causes build failure",
+        "Error messages indicate which file failed"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-007"],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "labels": ["ci", "tooling"],
+      "branch": "feat/ci-test",
+      "estimate_hours": 1,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-009",
+      "title": "Create GitHub Actions workflow for GitHub Pages deployment",
+      "description": "Configure automatic deployment to GitHub Pages on merge to main branch. Use official actions/deploy-pages action for reliable deployment.",
+      "acceptance_criteria": [
+        ".github/workflows/deploy.yml exists",
+        "Deploy triggers only on push to main",
+        "Uses actions/deploy-pages@v4",
+        "Site is accessible at GitHub Pages URL",
+        "Deployment status visible in repository"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-007"],
+      "files": [
+        ".github/workflows/deploy.yml"
+      ],
+      "labels": ["ci", "infra"],
+      "branch": "feat/ci-deploy",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-010",
+      "title": "Add Prettier, ESLint, and MDX lint configuration",
+      "description": "Configure code formatting and linting tools for consistent code style. Include ESLint rules for TypeScript and MDX files.",
+      "acceptance_criteria": [
+        ".prettierrc exists with formatting rules",
+        ".eslintrc.js configured for TypeScript and MDX",
+        "eslint-plugin-mdx installed",
+        "pnpm run lint executes without errors on clean code",
+        "pnpm run format works correctly"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-003"],
+      "files": [
+        ".prettierrc",
+        ".eslintrc.js",
+        "package.json"
+      ],
+      "labels": ["tooling", "infra"],
+      "branch": "feat/linting",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-011",
+      "title": "Create scripts/indexer/index.mjs skeleton for MDX to JSON",
+      "description": "Create the initial indexer script that parses MDX files and extracts frontmatter and content into JSON format for future RAG integration.",
+      "acceptance_criteria": [
+        "scripts/indexer/index.mjs exists",
+        "Script accepts file path argument",
+        "Extracts frontmatter using gray-matter",
+        "Outputs valid JSON to stdout",
+        "pnpm run extract:rag command works"
+      ],
+      "priority": "P2",
+      "dependencies": ["task-003"],
+      "files": [
+        "scripts/indexer/index.mjs",
+        "package.json"
+      ],
+      "labels": ["tooling"],
+      "branch": "feat/indexer-skeleton",
+      "estimate_hours": 2,
+      "milestone": "M1 – Foundations"
+    },
+    {
+      "id": "task-012",
+      "title": "Create folder structure for all documentation modules",
+      "description": "Create the directory structure for all textbook modules: module-1 (ROS2), module-2 (Simulation), module-3 (Isaac), module-4 (VLA), and capstone.",
+      "acceptance_criteria": [
+        "docs/getting-started/ exists",
+        "docs/module-1-ros2/ exists",
+        "docs/module-2-simulation/ exists",
+        "docs/module-3-isaac/ exists",
+        "docs/module-4-vla/ exists",
+        "docs/capstone/ exists",
+        "docs/appendices/ exists"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-003"],
+      "files": [
+        "docs/getting-started/",
+        "docs/module-1-ros2/",
+        "docs/module-2-simulation/",
+        "docs/module-3-isaac/",
+        "docs/module-4-vla/",
+        "docs/capstone/",
+        "docs/appendices/"
+      ],
+      "labels": ["content", "infra"],
+      "branch": "feat/docs-structure",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-013",
+      "title": "Generate MDX chapter templates with correct frontmatter",
+      "description": "Create index.mdx template files for each module with required frontmatter fields: title, id, order, author, created_by_agent, src_prompt_id, date, sidebar_position.",
+      "acceptance_criteria": [
+        "Each module has index.mdx file",
+        "All frontmatter fields present and valid",
+        "Build succeeds with template files",
+        "Sidebar shows all modules correctly"
+      ],
+      "priority": "P0",
+      "dependencies": ["task-012"],
+      "files": [
+        "docs/getting-started/index.mdx",
+        "docs/module-1-ros2/index.mdx",
+        "docs/module-2-simulation/index.mdx",
+        "docs/module-3-isaac/index.mdx",
+        "docs/module-4-vla/index.mdx",
+        "docs/capstone/index.mdx"
+      ],
+      "labels": ["content", "docs"],
+      "branch": "feat/mdx-templates",
+      "estimate_hours": 2,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-014",
+      "title": "Add ROS2 module content placeholders",
+      "description": "Create placeholder chapter files for ROS2 module covering introduction, nodes/topics, services/actions, and launch files.",
+      "acceptance_criteria": [
+        "01-introduction.mdx exists with valid frontmatter",
+        "02-nodes-topics.mdx exists with valid frontmatter",
+        "03-services-actions.mdx exists with valid frontmatter",
+        "04-launch-files.mdx exists with valid frontmatter",
+        "All files contain placeholder content"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-013"],
+      "files": [
+        "docs/module-1-ros2/01-introduction.mdx",
+        "docs/module-1-ros2/02-nodes-topics.mdx",
+        "docs/module-1-ros2/03-services-actions.mdx",
+        "docs/module-1-ros2/04-launch-files.mdx"
+      ],
+      "labels": ["content"],
+      "branch": "feat/content-ros2",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-015",
+      "title": "Add Gazebo/Unity simulation module content placeholders",
+      "description": "Create placeholder chapter files for Simulation module covering Gazebo basics, URDF models, and sensor simulation.",
+      "acceptance_criteria": [
+        "01-gazebo-basics.mdx exists with valid frontmatter",
+        "02-urdf-models.mdx exists with valid frontmatter",
+        "03-sensor-simulation.mdx exists with valid frontmatter",
+        "All files contain placeholder content"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-013"],
+      "files": [
+        "docs/module-2-simulation/01-gazebo-basics.mdx",
+        "docs/module-2-simulation/02-urdf-models.mdx",
+        "docs/module-2-simulation/03-sensor-simulation.mdx"
+      ],
+      "labels": ["content"],
+      "branch": "feat/content-simulation",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-016",
+      "title": "Add NVIDIA Isaac module content placeholders",
+      "description": "Create placeholder chapter files for Isaac module covering Isaac Sim intro, Isaac Lab, and synthetic data generation.",
+      "acceptance_criteria": [
+        "01-isaac-sim-intro.mdx exists with valid frontmatter",
+        "02-isaac-lab.mdx exists with valid frontmatter",
+        "03-synthetic-data.mdx exists with valid frontmatter",
+        "All files contain placeholder content"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-013"],
+      "files": [
+        "docs/module-3-isaac/01-isaac-sim-intro.mdx",
+        "docs/module-3-isaac/02-isaac-lab.mdx",
+        "docs/module-3-isaac/03-synthetic-data.mdx"
+      ],
+      "labels": ["content"],
+      "branch": "feat/content-isaac",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-017",
+      "title": "Add Vision-Language-Action module content placeholders",
+      "description": "Create placeholder chapter files for VLA module covering vision models, language grounding, and action policies.",
+      "acceptance_criteria": [
+        "01-vision-models.mdx exists with valid frontmatter",
+        "02-language-grounding.mdx exists with valid frontmatter",
+        "03-action-policies.mdx exists with valid frontmatter",
+        "All files contain placeholder content"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-013"],
+      "files": [
+        "docs/module-4-vla/01-vision-models.mdx",
+        "docs/module-4-vla/02-language-grounding.mdx",
+        "docs/module-4-vla/03-action-policies.mdx"
+      ],
+      "labels": ["content"],
+      "branch": "feat/content-vla",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-018",
+      "title": "Add image folder structure and example assets",
+      "description": "Create the static assets directory structure for images organized by module. Add placeholder SVG diagrams for each module.",
+      "acceptance_criteria": [
+        "static/images/module-1/ exists",
+        "static/images/module-2/ exists",
+        "static/images/module-3/ exists",
+        "static/images/module-4/ exists",
+        "At least one placeholder SVG per module"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-012"],
+      "files": [
+        "static/images/module-1/",
+        "static/images/module-2/",
+        "static/images/module-3/",
+        "static/images/module-4/",
+        "static/images/module-1/ros2-architecture.svg",
+        "static/images/module-2/gazebo-interface.svg"
+      ],
+      "labels": ["content", "infra"],
+      "branch": "feat/assets-structure",
+      "estimate_hours": 1,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-019",
+      "title": "Add sidebar.js dynamic loader",
+      "description": "Create a dynamic sidebar generator that automatically builds sidebar configuration from the docs folder structure.",
+      "acceptance_criteria": [
+        "sidebars.js or sidebars.ts uses dynamic generation",
+        "New files in docs/ auto-appear in sidebar",
+        "Ordering respects frontmatter sidebar_position",
+        "Build succeeds with dynamic sidebar"
+      ],
+      "priority": "P1",
+      "dependencies": ["task-005"],
+      "files": [
+        "sidebars.ts"
+      ],
+      "labels": ["tooling", "infra"],
+      "branch": "feat/dynamic-sidebar",
+      "estimate_hours": 2,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-020",
+      "title": "Add versioned docs configuration",
+      "description": "Configure Docusaurus versioned documentation to support multiple textbook versions (v1.0, v2.0, etc.) for future releases.",
+      "acceptance_criteria": [
+        "docusaurus.config.ts includes versioning config",
+        "Version dropdown appears in navbar",
+        "versioned_docs/ structure documented",
+        "Current version labeled correctly"
+      ],
+      "priority": "P2",
+      "dependencies": ["task-003"],
+      "files": [
+        "docusaurus.config.ts",
+        "versions.json"
+      ],
+      "labels": ["infra", "docs"],
+      "branch": "feat/versioning",
+      "estimate_hours": 2,
+      "milestone": "M2 – Authoring System"
+    },
+    {
+      "id": "task-021",
+      "title": "Add script to validate frontmatter fields",
+      "description": "Create a validation script that checks all MDX files for required frontmatter fields and reports missing or invalid values.",
+      "acceptance_criteria": [
+        "scripts/validate-frontmatter.mjs exists",
+        "Checks for all required frontmatter fields",
+        "Reports missing fields with file path",
+        "Returns non-zero exit code on failure",
+        "pnpm run validate:frontmatter works"
+      ],
+      "priority": "P2",
+      "dependencies": ["task-013"],
+      "files": [
+        "scripts/validate-frontmatter.mjs",
+        "package.json"
+      ],
+      "labels": ["tooling"],
+      "branch": "feat/frontmatter-validator",
+      "estimate_hours": 2,
+      "milestone": "M2 – Authoring System"
+    }
+  ],
+  "milestones": {
+    "M1 – Foundations": {
+      "tasks": ["task-001", "task-002", "task-003", "task-004", "task-005", "task-006", "task-007", "task-008", "task-009", "task-010", "task-011"],
+      "estimate_hours": 17,
+      "description": "Repository setup, Docusaurus scaffolding, CI/CD pipeline, and base tooling"
+    },
+    "M2 – Authoring System": {
+      "tasks": ["task-012", "task-013", "task-014", "task-015", "task-016", "task-017", "task-018", "task-019", "task-020", "task-021"],
+      "estimate_hours": 13,
+      "description": "Documentation structure, MDX templates, content placeholders, and validation tooling"
+    }
+  },
+  "labels": {
+    "infra": "Infrastructure and configuration",
+    "docs": "Documentation files",
+    "content": "Textbook content",
+    "ci": "Continuous Integration",
+    "tooling": "Development tools and scripts",
+    "governance": "Project governance"
+  }
+}

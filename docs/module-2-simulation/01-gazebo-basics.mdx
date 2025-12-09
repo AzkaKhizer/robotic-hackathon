@@ -1,0 +1,63 @@
+---
+title: "Gazebo Basics"
+id: "gazebo-basics"
+order: 1
+sidebar_position: 1
+author: "Robotics Textbook Team"
+created_by_agent: true
+src_prompt_id: "005-implementation"
+date: "2025-12-09"
+---
+
+# Gazebo Basics
+
+Learn the fundamentals of Gazebo simulation for robotics development.
+
+## What is Gazebo?
+
+Gazebo is a powerful 3D robotics simulator that provides:
+- Physics simulation (ODE, Bullet, DART)
+- Sensor simulation (cameras, LiDAR, IMU)
+- ROS2 integration via `ros_gz`
+
+## Installation
+
+```bash
+sudo apt install ros-humble-ros-gz
+```
+
+## Launching Gazebo
+
+```bash
+ros2 launch ros_gz_sim gz_sim.launch.py
+```
+
+## Creating a World
+
+```xml
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="simple_world">
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+    </physics>
+    <light type="directional" name="sun">
+      <pose>0 0 10 0 0 0</pose>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane><normal>0 0 1</normal></plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>
+```
+
+## Next Steps
+
+Continue to [Unity Integration](/module-2-simulation/unity-integration).

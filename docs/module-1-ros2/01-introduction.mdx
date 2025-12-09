@@ -1,0 +1,128 @@
+---
+title: "Introduction to ROS2"
+id: "ros2-introduction"
+order: 1
+sidebar_position: 1
+author: "Robotics Textbook Team"
+created_by_agent: true
+src_prompt_id: "005-implementation"
+date: "2025-12-09"
+---
+
+# Introduction to ROS2
+
+This chapter provides an overview of ROS2 and its core architecture.
+
+## What is ROS2?
+
+ROS2 is the next generation of the Robot Operating System. It's not actually an operating system, but rather a middleware framework that provides:
+
+- **Communication infrastructure** between processes
+- **Hardware abstraction** for sensors and actuators
+- **Tools** for development, debugging, and visualization
+- **Libraries** for common robotics tasks
+
+## Why ROS2?
+
+### Improvements over ROS1
+
+| Feature | ROS1 | ROS2 |
+|---------|------|------|
+| Real-time support | Limited | Built-in |
+| Security | Basic | DDS Security |
+| Multi-robot | Difficult | Native support |
+| Platforms | Linux only | Linux, Windows, macOS |
+| Communication | Custom | DDS standard |
+
+## ROS2 Architecture
+
+### The DDS Layer
+
+ROS2 uses the Data Distribution Service (DDS) as its communication middleware:
+
+```
+┌─────────────────────────────────────┐
+│           Application Layer          │
+├─────────────────────────────────────┤
+│             ROS2 Client Libraries   │
+│         (rclpy, rclcpp, etc.)       │
+├─────────────────────────────────────┤
+│                 RMW                  │
+│     (ROS Middleware Interface)       │
+├─────────────────────────────────────┤
+│                 DDS                  │
+│     (Data Distribution Service)      │
+└─────────────────────────────────────┘
+```
+
+### Nodes
+
+A **node** is the basic computational unit in ROS2:
+
+```python
+import rclpy
+from rclpy.node import Node
+
+class MyNode(Node):
+    def __init__(self):
+        super().__init__('my_node')
+        self.get_logger().info('Node started!')
+
+def main():
+    rclpy.init()
+    node = MyNode()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+## Core Concepts
+
+### 1. Topics
+Publish-subscribe pattern for continuous data streams.
+
+### 2. Services
+Request-response pattern for synchronous operations.
+
+### 3. Actions
+For long-running tasks with feedback.
+
+### 4. Parameters
+Runtime configuration of nodes.
+
+## Your First ROS2 Command
+
+```bash
+# List all running nodes
+ros2 node list
+
+# Get info about a node
+ros2 node info /my_node
+
+# List all topics
+ros2 topic list
+```
+
+## Exercises
+
+1. Run `ros2 node list` and identify the running nodes
+2. Start the talker demo: `ros2 run demo_nodes_cpp talker`
+3. In another terminal, check what topics are available
+
+:::note
+ROS2 commands follow the pattern: `ros2 <verb> <noun> [options]`
+:::
+
+## Summary
+
+In this chapter, you learned:
+- What ROS2 is and why it matters
+- The layered architecture of ROS2
+- Core concepts: nodes, topics, services, actions
+- Basic ROS2 commands
+
+## Next Steps
+
+Continue to [Nodes and Topics](/module-1-ros2/nodes-topics) to dive deeper into ROS2 communication patterns.
