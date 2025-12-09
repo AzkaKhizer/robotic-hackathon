@@ -15,13 +15,12 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://yourusername.github.io',
+  url: process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://robotic-hackathon.vercel.app',
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/robotic-hackathon/',
+  baseUrl: '/',
 
   // GitHub pages deployment config.
-  organizationName: 'yourusername', // Usually your GitHub org/user name.
+  organizationName: 'AzkaKhizer', // Usually your GitHub org/user name.
   projectName: 'robotic-hackathon', // Usually your repo name.
   trailingSlash: false,
 
@@ -53,9 +52,9 @@ const config: Config = {
           routeBasePath: '/',
           // Edit URL for the repository
           editUrl:
-            'https://github.com/yourusername/robotic-hackathon/tree/main/',
-          showLastUpdateTime: true,
-          showLastUpdateAuthor: true,
+            'https://github.com/AzkaKhizer/robotic-hackathon/tree/main/',
+          showLastUpdateTime: false,
+          showLastUpdateAuthor: false,
         },
         blog: false, // Disable blog for textbook
         theme: {
@@ -90,7 +89,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/yourusername/robotic-hackathon',
+          href: 'https://github.com/AzkaKhizer/robotic-hackathon',
           label: 'GitHub',
           position: 'right',
         },
@@ -134,11 +133,11 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/yourusername/robotic-hackathon',
+              href: 'https://github.com/AzkaKhizer/robotic-hackathon',
             },
             {
               label: 'Contributing',
-              href: 'https://github.com/yourusername/robotic-hackathon/blob/main/CONTRIBUTING.md',
+              href: 'https://github.com/AzkaKhizer/robotic-hackathon/blob/main/CONTRIBUTING.md',
             },
           ],
         },
